@@ -1,0 +1,179 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="IndianCar – Premium self-drive car and scooter rental service in India. Clean, well-maintained vehicles for road trips across all major cities." />
+    <title>IndianCar – Rent the Perfect Car for Every Journey</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/site.css" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+
+    <form id="frmMain" runat="server">
+
+    <!-- ============================
+         NAVIGATION BAR
+         ============================ -->
+    <nav class="navbar navbar-expand-lg ic-navbar">
+        <div class="container">
+            <!-- Logo / Brand -->
+            <a class="navbar-brand" href="Default.aspx">
+                <div class="ic-logo-icon">🚗</div>
+                <span class="ic-logo-text">Indian<span>Car</span></span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <!-- Center Nav Links -->
+                <ul class="navbar-nav mx-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Default.aspx"><i class="bi bi-house me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Cars.aspx"><i class="bi bi-car-front me-1"></i>Cars</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="About.aspx"><i class="bi bi-info-circle me-1"></i>About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact.aspx"><i class="bi bi-envelope me-1"></i>Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Right Auth Buttons -->
+                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                    <asp:PlaceHolder ID="phLoggedOut" runat="server">
+                        <a href="Login.aspx" class="nav-link btn-signin">Sign In</a>
+                        <a href="Register.aspx" class="nav-link btn-register">Register</a>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phLoggedIn" runat="server" Visible="false">
+                        <div class="nav-user-avatar"><asp:Literal ID="litUserInitial" runat="server" /></div>
+                        <span class="nav-username"><asp:Literal ID="litUserName" runat="server" /></span>
+                        <a href="MyBookings.aspx" class="nav-link btn-register">My Bookings</a>
+                        <asp:LinkButton ID="btnLogout" runat="server" CssClass="nav-link btn-signin" OnClick="btnLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
+                    </asp:PlaceHolder>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================
+         PAGE CONTENT PLACEHOLDER
+         ============================ -->
+    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <!-- ============================
+         FOOTER
+         ============================ -->
+    <footer class="ic-footer" id="contact">
+        <div class="container">
+            <div class="row g-5">
+
+                <!-- Brand Column -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="ic-logo-icon" style="width:36px;height:36px;font-size:1rem;">🚗</div>
+                        <div class="footer-brand-name">Indian<span>Car</span></div>
+                    </div>
+                    <p class="footer-brand-desc">
+                        Premium self-drive car and scooter rental service in India. Providing clean,
+                        well-maintained vehicles for ultimate road-trip safety and comfort.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="Cars.aspx">Search Cars</a></li>
+                        <li><a href="Cars.aspx">Popular Cities</a></li>
+                        <li><a href="Cars.aspx">Offers &amp; Deals</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="footer-heading">Company</h6>
+                    <ul class="footer-links">
+                        <li><a href="About.aspx">About Us</a></li>
+                        <li><a href="About.aspx">Privacy Policy</a></li>
+                        <li><a href="About.aspx">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support / Contact -->
+                <div class="col-lg-4 col-md-6" id="about">
+                    <h6 class="footer-heading">Support</h6>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <a href="mailto:support@indiancar.com" class="text-decoration-none" style="color:rgba(255,255,255,.5)">support@indiancar.com</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <span>Mumbai, Maharashtra, India</span>
+                    </div>
+                </div>
+
+            </div><!-- /.row -->
+        </div><!-- /.container -->
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom mt-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p class="footer-copyright mb-0">
+                            &copy; 2026 IndianCar Rental System. Developed for College Project Showcase.
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p class="footer-rights mb-0">All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </form>
+
+    <!-- Active nav highlight -->
+    <script>
+        (function () {
+            var path = window.location.pathname.split('/').pop() || 'Default.aspx';
+            var links = document.querySelectorAll('.ic-navbar .nav-link');
+            links.forEach(function (l) {
+                if (l.getAttribute('href') === path) l.classList.add('active');
+            });
+        })();
+    </script>
+
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server"></asp:ContentPlaceHolder>
+</body>
+</html>

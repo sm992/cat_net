@@ -94,6 +94,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
     <!-- ===== REGISTRATION CARD ===== -->
     <div class="auth-container">
         <div class="auth-card">
@@ -108,33 +109,41 @@
             <!-- NAME / EMAIL / PHONE FIELDS -->
             <div class="mb-3">
                 <label for="<%= txtFullName.ClientID %>">Full Name</label>
-                <asp:TextBox ID="txtFullName" runat="server" CssClass="form-control" placeholder="Enter your full name" required="required"></asp:TextBox>
+                <asp:TextBox ID="txtFullName" runat="server" CssClass="form-control" placeholder="Enter your full name"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="rfv_txtFullName" runat="server" ControlToValidate="txtFullName" ErrorMessage="Full name is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
 
             <div class="mb-3">
                 <label for="<%= txtEmail.ClientID %>">Email Address</label>
-                <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Enter your email address" TextMode="Email" required="required"></asp:TextBox>
+                <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Enter your email address" TextMode="Email"></asp:TextBox>
+                <asp:RegularExpressionValidator ID="rev_txtEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.'\w]*)*@\w+([-.]\w)*\.\w+([-.]\w+)*$" ErrorMessage="Enter a valid email address" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             
             <div class="mb-3">
                 <label for="<%= txtPhone.ClientID %>">Phone Number</label>
                 <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" placeholder="e.g. +91 98765 43210" TextMode="Phone"></asp:TextBox>
+                <asp:RegularExpressionValidator ID="rev_txtPhone" runat="server" ControlToValidate="txtPhone" ValidationExpression="^[0-9+\-\s()]{7,15}$" ErrorMessage="Enter a valid phone number" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtPhone" runat="server" ControlToValidate="txtPhone" ErrorMessage="Phone number is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
 
             <!-- PASSWORD + CONFIRM PASSWORD (both must match) -->
             <div class="mb-3">
                 <label for="<%= txtPassword.ClientID %>">Password</label>
-                <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" placeholder="Create strong password" TextMode="Password" required="required"></asp:TextBox>
+                <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" placeholder="Create strong password" TextMode="Password"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="rfv_txtPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="Password is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             
             <div class="mb-4">
                 <label for="<%= txtConfirmPassword.ClientID %>">Confirm Password</label>
-                <asp:TextBox ID="txtConfirmPassword" runat="server" CssClass="form-control" placeholder="Repeat your password" TextMode="Password" required="required"></asp:TextBox>
+                <asp:TextBox ID="txtConfirmPassword" runat="server" CssClass="form-control" placeholder="Repeat your password" TextMode="Password"></asp:TextBox>
+                <asp:CompareValidator ID="cmv_txtConfirmPassword" runat="server" ControlToValidate="txtConfirmPassword" ControlToCompare="txtPassword" Operator="Equal" Type="String" ErrorMessage="Passwords do not match" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtConfirmPassword" runat="server" ControlToValidate="txtConfirmPassword" ErrorMessage="Confirm your password" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             
             <!-- TERMS CHECKBOX (required - must be ticked) -->
             <div class="mb-4 form-check">
-                <asp:CheckBox ID="chkTerms" runat="server" required="required" />
+                <asp:CheckBox ID="chkTerms" runat="server" />
                 <label class="form-check-label text-muted" for="<%= chkTerms.ClientID %>" style="font-size: 0.85rem; font-weight: normal; margin-bottom: 0;">I agree to the <a href="About.aspx" class="text-primary text-decoration-none">Terms of Service</a> & <a href="About.aspx" class="text-primary text-decoration-none">Privacy Policy</a></label>
             </div>
 

@@ -1,0 +1,31 @@
+<%-- =====================================================================
+     LIGHT THEME - control skins (ASP.NET THEME functionality)
+     Colours are driven by the theme's CSS variables; the skins supply the
+     shared class + fonts for every server control while this theme is active.
+     ===================================================================== --%>
+
+<%-- Buttons (orange gradient comes from css/site.css via var(--accent)) --%>
+<asp:Button runat="server"
+            CssClass="theme-btn"
+            Font-Names="Poppins, sans-serif"
+            Font-Bold="true" />
+
+<%-- Text boxes --%>
+<asp:TextBox runat="server"
+             CssClass="theme-textbox"
+             Font-Names="Inter, sans-serif" />
+
+<%-- Drop-down lists --%>
+<asp:DropDownList runat="server"
+                  CssClass="ic-select"
+                  Font-Names="Inter, sans-serif" />
+
+<%-- Labels --%>
+<asp:Label runat="server"
+           ForeColor="#1E293B"
+           Font-Names="Inter, sans-serif" />
+
+<%-- Validation messages --%>
+<asp:RequiredFieldValidator runat="server" ForeColor="#DC2626" Font-Size="Smaller" />
+<asp:RegularExpressionValidator runat="server" ForeColor="#DC2626" Font-Size="Smaller" />
+<asp:CompareValidator runat="server" ForeColor="#DC2626" Font-Size="Smaller" />

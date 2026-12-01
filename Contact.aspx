@@ -6,6 +6,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <div class="contact-page-wrap">
         <div class="container py-5">
@@ -37,6 +38,7 @@
                                 <asp:TextBox ID="txtName" runat="server"
                                     CssClass="contact-input"
                                     placeholder="Rahul Sharma" />
+                <asp:RequiredFieldValidator ID="rfv_txtName" runat="server" ControlToValidate="txtName" ErrorMessage="Your name is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-md-6">
                                 <label class="contact-label" for="<%= txtEmail.ClientID %>">Email Address</label>
@@ -44,12 +46,15 @@
                                     CssClass="contact-input"
                                     TextMode="Email"
                                     placeholder="rahul@example.com" />
+                <asp:RegularExpressionValidator ID="rev_txtEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.'\w]*)*@\w+([-.]\w)*\.\w+([-.]\w+)*$" ErrorMessage="Enter a valid email address" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-12">
                                 <label class="contact-label" for="<%= txtSubject.ClientID %>">Subject</label>
                                 <asp:TextBox ID="txtSubject" runat="server"
                                     CssClass="contact-input"
                                     placeholder="How can we help you?" />
+                <asp:RequiredFieldValidator ID="rfv_txtSubject" runat="server" ControlToValidate="txtSubject" ErrorMessage="Subject is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-12">
                                 <label class="contact-label" for="<%= txtMessage.ClientID %>">Message</label>
@@ -58,6 +63,7 @@
                                     TextMode="MultiLine"
                                     Rows="5"
                                     placeholder="Type your detailed message or feedback here..." />
+                <asp:RequiredFieldValidator ID="rfv_txtMessage" runat="server" ControlToValidate="txtMessage" ErrorMessage="Message is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-12 mt-2">
                                 <!-- SEND BUTTON -> btnSend_Click (INSERT into ContactMessages table) -->

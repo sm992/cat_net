@@ -1,0 +1,96 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MySite – personal website with Resume and Photo Gallery." />
+    <title>MySite - Personal Website</title>
+
+    <!-- Layout stylesheet (theme colours come automatically from App_Themes) -->
+    <link rel="stylesheet" href="css/site.css" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+
+    <form id="frmMain" runat="server">
+
+    <!-- ============================
+         NAVBAR  (IndianCar style)
+         ============================ -->
+    <header class="ic-navbar">
+        <div class="ic-nav-inner">
+
+            <!-- Brand -->
+            <a class="ic-brand" href="Default.aspx">
+                <span class="ic-logo-icon">👤</span>
+                <span class="ic-logo-text">My<span>Site</span></span>
+            </a>
+
+            <!-- Primary navigation -->
+            <nav class="ic-nav-links" id="icNav" runat="server">
+                <a class="ic-nav-link" href="Resume.aspx">Resume</a>
+                <a class="ic-nav-link" href="PhotoGallery.aspx">Photo Gallery</a>
+                <a class="ic-nav-link" href="ContactUs.aspx">Contact Us</a>
+            </nav>
+
+            <!-- Owner + theme switcher -->
+            <div class="ic-nav-right">
+                <div class="ic-owner">
+                    <div class="ic-owner-name">NAME <asp:Literal ID="litOwnerName" runat="server" /></div>
+                    <div class="ic-owner-email">EMAILID:-<asp:Literal ID="litOwnerEmail" runat="server" /></div>
+                </div>
+
+                <div class="ic-theme">
+                    <span class="ic-theme-label">Theme :</span>
+                    <asp:DropDownList ID="ddlTheme" runat="server"
+                                      AutoPostBack="true"
+                                      OnSelectedIndexChanged="ddlTheme_SelectedIndexChanged" />
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ============================
+         MAIN CONTENT
+         ============================ -->
+    <main class="ic-main">
+        <div class="ic-container">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </main>
+
+    <!-- ============================
+         FOOTER  (IndianCar style)
+         ============================ -->
+    <footer class="ic-footer">
+        <div class="ic-container">
+            <div class="ic-footer-bottom">
+                <p class="ic-copyright">
+                    &copy; <asp:Literal ID="litYear" runat="server" />: ALL RIGHTS ARE RESERVED
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    </form>
+
+    <!-- Highlight the nav link of the page currently being viewed -->
+    <script>
+        (function () {
+            var path = window.location.pathname.split('/').pop().toLowerCase() || 'default.aspx';
+            var links = document.querySelectorAll('.ic-nav-links .ic-nav-link');
+            for (var i = 0; i < links.length; i++) {
+                var href = (links[i].getAttribute('href') || '').toLowerCase();
+                if (href === path) { links[i].classList.add('active'); }
+            }
+        })();
+    </script>
+
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server"></asp:ContentPlaceHolder>
+</body>
+</html>

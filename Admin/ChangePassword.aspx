@@ -8,6 +8,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="AdminContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <!-- Breadcrumb -->
     <nav class="settings-breadcrumb mb-4">
@@ -42,16 +43,20 @@
             <label class="admin-form-label">Current Password <span style="color:#EF4444;">*</span></label>
             <asp:TextBox ID="txtCurrent" runat="server" CssClass="admin-form-input"
                 TextMode="Password" placeholder="••••••••••••" />
+                <asp:RequiredFieldValidator ID="rfv_txtCurrent" runat="server" ControlToValidate="txtCurrent" ErrorMessage="Current password is required" CssClass="field-validation-error" Display="Dynamic" />
         </div>
         <div class="mb-3">
             <label class="admin-form-label">New Password <span style="color:#EF4444;">*</span></label>
             <asp:TextBox ID="txtNew" runat="server" CssClass="admin-form-input"
                 TextMode="Password" placeholder="••••••••••••" />
+                <asp:RequiredFieldValidator ID="rfv_txtNew" runat="server" ControlToValidate="txtNew" ErrorMessage="New password is required" CssClass="field-validation-error" Display="Dynamic" />
         </div>
         <div class="mb-4">
             <label class="admin-form-label">Confirm New Password <span style="color:#EF4444;">*</span></label>
             <asp:TextBox ID="txtConfirm" runat="server" CssClass="admin-form-input"
                 TextMode="Password" placeholder="••••••••••••" />
+                <asp:CompareValidator ID="cmv_txtConfirm" runat="server" ControlToValidate="txtConfirm" ControlToCompare="txtNew" Operator="Equal" Type="String" ErrorMessage="Passwords do not match" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtConfirm" runat="server" ControlToValidate="txtConfirm" ErrorMessage="Confirm new password" CssClass="field-validation-error" Display="Dynamic" />
         </div>
 
         <div style="display:flex;gap:12px;">

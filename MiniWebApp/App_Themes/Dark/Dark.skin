@@ -1,0 +1,7 @@
+<%-- Dark theme skins --%>
+<asp:Button runat="server" CssClass="btn btn-orange" />
+<asp:TextBox runat="server" CssClass="txt txt-dark" />
+<asp:Label runat="server" CssClass="label label-dark" />
+<asp:GridView runat="server" CssClass="grid grid-dark" HeaderStyle-BackColor="#334155"
+              HeaderStyle-ForeColor="White" RowStyle-BackColor="#1e293b"
+              AlternatingRowStyle-BackColor="#263449" />

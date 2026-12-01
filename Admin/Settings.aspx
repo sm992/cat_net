@@ -8,6 +8,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="AdminContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <!-- SUCCESS / ERROR MESSAGE -->
     <asp:Panel ID="pnlMsg" runat="server" Visible="false" CssClass="alert alert-success mb-3">
@@ -31,11 +32,14 @@
                 <label class="admin-form-label">Site Name</label>
                 <asp:TextBox ID="txtSiteName" runat="server" CssClass="admin-form-input"
                     placeholder="Indian Car Rental System Admin Panel" />
+                <asp:RequiredFieldValidator ID="rfv_txtSiteName" runat="server" ControlToValidate="txtSiteName" ErrorMessage="Site name is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             <div class="col-md-6">
                 <label class="admin-form-label">Official Contact Email</label>
                 <asp:TextBox ID="txtEmail" runat="server" CssClass="admin-form-input"
                     TextMode="Email" placeholder="support@indiancarrentals.co.in" />
+                <asp:RegularExpressionValidator ID="rev_txtEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.'\w]*)*@\w+([-.]\w)*\.\w+([-.]\w+)*$" ErrorMessage="Enter a valid email" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             <div class="col-md-6">
                 <label class="admin-form-label">Customer Care Hotline</label>

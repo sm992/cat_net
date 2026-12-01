@@ -1,0 +1,29 @@
+<%-- =====================================================================
+     DARK THEME - control skins (ASP.NET THEME functionality)
+     ===================================================================== --%>
+
+<%-- Buttons (brighter orange gradient from css/site.css via var(--accent)) --%>
+<asp:Button runat="server"
+            CssClass="theme-btn"
+            Font-Names="Poppins, sans-serif"
+            Font-Bold="true" />
+
+<%-- Text boxes --%>
+<asp:TextBox runat="server"
+             CssClass="theme-textbox"
+             Font-Names="Inter, sans-serif" />
+
+<%-- Drop-down lists --%>
+<asp:DropDownList runat="server"
+                  CssClass="ic-select"
+                  Font-Names="Inter, sans-serif" />
+
+<%-- Labels --%>
+<asp:Label runat="server"
+           ForeColor="#E6EDF7"
+           Font-Names="Inter, sans-serif" />
+
+<%-- Validation messages --%>
+<asp:RequiredFieldValidator runat="server" ForeColor="#FF8A80" Font-Size="Smaller" />
+<asp:RegularExpressionValidator runat="server" ForeColor="#FF8A80" Font-Size="Smaller" />
+<asp:CompareValidator runat="server" ForeColor="#FF8A80" Font-Size="Smaller" />

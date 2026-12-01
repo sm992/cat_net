@@ -567,3 +567,23 @@ body.admin-body {
     align-items: center;
     justify-content: center;
 }
+
+
+/* ===== ASP.NET VALIDATION STYLES ===== */
+.field-validation-error {
+    color: #e74c3c;
+    font-size: 0.82em;
+    display: block;
+    margin-top: 4px;
+}
+.validation-summary-errors {
+    background: #fdeaea;
+    border: 1px solid #f5c2c2;
+    color: #b02a37;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9em;
+}
+.validation-summary-errors ul { margin: 0; padding-left: 18px; }
+.validation-summary-valid { display: none; }

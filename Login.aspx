@@ -94,6 +94,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
     <!-- ===== LOGIN CARD ===== -->
     <div class="auth-container">
         <div class="auth-card">
@@ -108,13 +109,16 @@
             <!-- EMAIL FIELD -->
             <div class="mb-3">
                 <label for="<%= txtEmail.ClientID %>">Email Address</label>
-                <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Enter your email address" TextMode="Email" required="required"></asp:TextBox>
+                <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Enter your email address" TextMode="Email"></asp:TextBox>
+                <asp:RegularExpressionValidator ID="rev_txtEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.'\w]*)*@\w+([-.]\w)*\.\w+([-.]\w+)*$" ErrorMessage="Enter a valid email address" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             
             <!-- PASSWORD FIELD -->
             <div class="mb-3">
                 <label for="<%= txtPassword.ClientID %>">Password</label>
-                <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" placeholder="••••••••" TextMode="Password" required="required"></asp:TextBox>
+                <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" placeholder="••••••••" TextMode="Password"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="rfv_txtPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="Password is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             
             <!-- REMEMBER ME + FORGOT PASSWORD (goes to Contact.aspx) -->

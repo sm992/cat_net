@@ -10,6 +10,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="AdminContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <asp:Panel ID="pnlError" runat="server" Visible="false" CssClass="alert alert-danger mb-3">
         <asp:Literal ID="litError" runat="server" />
@@ -31,11 +32,13 @@
                 <label class="admin-form-label">Vehicle Name (Brand)</label>
                 <asp:TextBox ID="txtBrand" runat="server" CssClass="admin-form-input"
                     placeholder="e.g. Mahindra" />
+                <asp:RequiredFieldValidator ID="rfv_txtBrand" runat="server" ControlToValidate="txtBrand" ErrorMessage="Brand is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
             <div class="col-md-6">
                 <label class="admin-form-label">Model</label>
                 <asp:TextBox ID="txtModel" runat="server" CssClass="admin-form-input"
                     placeholder="e.g. Thar SUV" />
+                <asp:RequiredFieldValidator ID="rfv_txtModel" runat="server" ControlToValidate="txtModel" ErrorMessage="Model is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
 
             <!-- Row 2 -->
@@ -69,12 +72,18 @@
                     <span class="admin-form-prefix"><i class="bi bi-currency-rupee"></i></span>
                     <asp:TextBox ID="txtPrice" runat="server" CssClass="admin-form-input"
                         TextMode="Number" placeholder="e.g. 1500" />
+                <asp:RegularExpressionValidator ID="rev_txtPrice" runat="server" ControlToValidate="txtPrice" ValidationExpression="^\d+(\.\d{1,2})?$" ErrorMessage="Enter a valid price" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtPrice" runat="server" ControlToValidate="txtPrice" ErrorMessage="Price per day is required" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_ddlFuelType" runat="server" ControlToValidate="ddlFuelType" ErrorMessage="Select a fuel type" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_ddlVehicleType" runat="server" ControlToValidate="ddlVehicleType" ErrorMessage="Select a vehicle type" CssClass="field-validation-error" Display="Dynamic" />
                 </div>
             </div>
             <div class="col-md-6">
                 <label class="admin-form-label">Seating Capacity</label>
                 <asp:TextBox ID="txtSeats" runat="server" CssClass="admin-form-input"
                     TextMode="Number" placeholder="e.g. 5" />
+                <asp:RegularExpressionValidator ID="rev_txtSeats" runat="server" ControlToValidate="txtSeats" ValidationExpression="^\d+$" ErrorMessage="Seats must be a number" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtSeats" runat="server" ControlToValidate="txtSeats" ErrorMessage="Seats are required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
 
             <!-- Row 4 -->
@@ -90,6 +99,7 @@
                 <label class="admin-form-label">City</label>
                 <asp:TextBox ID="txtCity" runat="server" CssClass="admin-form-input"
                     placeholder="e.g. Mumbai" />
+                <asp:RequiredFieldValidator ID="rfv_txtCity" runat="server" ControlToValidate="txtCity" ErrorMessage="City is required" CssClass="field-validation-error" Display="Dynamic" />
             </div>
 
             <!-- Description -->

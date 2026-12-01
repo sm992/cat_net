@@ -1,0 +1,38 @@
+/* Dark theme */
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.topbar {
+    background: #020617;
+    border-bottom: 2px solid #f97316;
+}
+
+.form-card {
+    background: #1e293b;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+}
+
+.card {
+    background: #1e293b;
+    border-top: 4px solid #f97316;
+}
+
+h1, h2, h3 {
+    color: #f8fafc;
+}
+
+.lead {
+    color: #94a3b8;
+}
+
+.grid {
+    color: #e2e8f0;
+}
+
+.txt, .inline-txt {
+    background: #0b1220;
+    color: #e2e8f0;
+    border-color: #334155;
+}

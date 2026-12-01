@@ -12,6 +12,7 @@
 </head>
 <body class="admin-login-body">
 <form id="frmLogin" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
     <!-- ===== ADMIN LOGIN CARD ===== -->
     <div class="admin-login-card">
         <div class="admin-login-logo">
@@ -34,12 +35,15 @@
             CssClass="admin-login-input"
             TextMode="Email"
             placeholder="admin@indiancar.com" />
+                <asp:RegularExpressionValidator ID="rev_txtEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.'\w]*)*@\w+([-.]\w)*\.\w+([-.]\w+)*$" ErrorMessage="Enter a valid email address" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="field-validation-error" Display="Dynamic" />
 
         <label class="admin-login-label">Password</label>
         <asp:TextBox ID="txtPassword" runat="server"
             CssClass="admin-login-input"
             TextMode="Password"
             placeholder="••••••••" />
+                <asp:RequiredFieldValidator ID="rfv_txtPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="Password is required" CssClass="field-validation-error" Display="Dynamic" />
 
         <!-- LOGIN BUTTON -> btnLogin_Click (checks Users table IsAdmin=1, sets Session["AdminID"]) -->
         <asp:Button ID="btnLogin" runat="server"

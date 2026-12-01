@@ -1,0 +1,7 @@
+<%-- Blue (Light) theme skins --%>
+<asp:Button runat="server" CssClass="btn btn-orange" />
+<asp:TextBox runat="server" CssClass="txt" />
+<asp:Label runat="server" CssClass="label" />
+<asp:GridView runat="server" CssClass="grid" HeaderStyle-BackColor="#1e293b"
+              HeaderStyle-ForeColor="White" RowStyle-BackColor="#ffffff"
+              AlternatingRowStyle-BackColor="#f1f5f9" />

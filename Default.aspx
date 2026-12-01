@@ -7,6 +7,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <!-- ================================================
          HERO SECTION
@@ -72,6 +73,7 @@
                         <asp:TextBox ID="txtPickupDate" runat="server"
                             TextMode="Date"
                             CssClass="form-control" />
+                <asp:RegularExpressionValidator ID="rev_txtPickupDate" runat="server" ControlToValidate="txtPickupDate" ValidationExpression="^\d{4}-\d{2}-\d{2}$" ErrorMessage="Enter date as YYYY-MM-DD" CssClass="field-validation-error" Display="Dynamic" />
                     </div>
 
                     <!-- Return Date -->
@@ -82,6 +84,7 @@
                         <asp:TextBox ID="txtReturnDate" runat="server"
                             TextMode="Date"
                             CssClass="form-control" />
+                <asp:RegularExpressionValidator ID="rev_txtReturnDate" runat="server" ControlToValidate="txtReturnDate" ValidationExpression="^\d{4}-\d{2}-\d{2}$" ErrorMessage="Enter date as YYYY-MM-DD" CssClass="field-validation-error" Display="Dynamic" />
                     </div>
 
                     <!-- Search Button -->

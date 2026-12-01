@@ -1,0 +1,43 @@
+/* =====================================================================
+   LIGHT THEME  (App_Themes/Blue/Theme.css)
+   IndianCar "light" look - white cards on a soft indigo-grey page with a
+   navy navbar/footer, orange + blue accents.
+
+   This style sheet is applied AUTOMATICALLY to every page that uses this
+   theme (ASP.NET copies style sheets from the active theme folder).
+   Values live on `body` (a descendant of :root) so they always win over the
+   neutral defaults in css/site.css, no matter which file loads first.
+   ===================================================================== */
+
+body {
+    --page-bg:         #F4F6FB;
+    --navy:            #0B1329;
+    --navy-2:          #1C2541;
+    --navy-3:          #0D1B40;
+    --panel-bg:        #FFFFFF;
+    --content-bg:      #FFFFFF;
+    --header-bg:       #0B1329;
+    --footer-bg:       #0B1329;
+
+    --accent:          #FF6B1A;   /* orange            */
+    --accent-2:        #FF9500;
+    --accent-blue:     #1565C0;   /* blue              */
+    --accent-blue-2:   #0D47A1;
+
+    --brand-color:     #FFFFFF;
+    --brand-accent:    #FF6B1A;
+    --link-color:      #1565C0;
+    --link-active:     #FF6B1A;
+    --nav-text:        rgba(255,255,255,.82);
+
+    --text-color:      #1E293B;
+    --heading-color:   #0B1329;
+    --muted-color:     #64748B;
+
+    --fieldset-border: #E2E8F0;
+    --fieldset-bg:     #F8FAFF;
+    --fieldset-legend: #0B1329;
+
+    --card-shadow:     0 10px 30px rgba(11,19,41,.08);
+    --card-shadow-lg:  0 16px 40px rgba(11,19,41,.14);
+}

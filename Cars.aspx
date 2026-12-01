@@ -25,6 +25,7 @@
     </asp:Content>
 
     <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
   
     <!-- ================================================
          PAGE HEADER BANNER
@@ -62,7 +63,7 @@
                             <asp:LinkButton ID="lbtnClearAll" runat="server"
                                 CssClass="btn-link-clear"
                                 OnClick="lbtnClearAll_Click"
-                                ToolTip="Reset all filters">Clear All</asp:LinkButton>
+                                ToolTip="Reset all filters" CausesValidation="false">Clear All</asp:LinkButton>
                         </div>
 
                         <div class="filter-sidebar-body">
@@ -156,10 +157,12 @@
                                         CssClass="form-control"
                                         placeholder="Min"
                                         TextMode="Number" />
+                <asp:RegularExpressionValidator ID="rev_txtMinPrice" runat="server" ControlToValidate="txtMinPrice" ValidationExpression="^\d+(\.\d{1,2})?$" ErrorMessage="Numbers only" CssClass="field-validation-error" Display="Dynamic" />
                                     <asp:TextBox ID="txtMaxPrice" runat="server"
                                         CssClass="form-control"
                                         placeholder="Max"
                                         TextMode="Number" />
+                <asp:RegularExpressionValidator ID="rev_txtMaxPrice" runat="server" ControlToValidate="txtMaxPrice" ValidationExpression="^\d+(\.\d{1,2})?$" ErrorMessage="Numbers only" CssClass="field-validation-error" Display="Dynamic" />
                                 </div>
                                 <div class="price-quick-wrap">
                                     <a href="javascript:void(0)" class="price-quick" onclick="setPrice(500,1500)">&#8377;500&#8211;1500</a>
@@ -210,7 +213,7 @@
                             <asp:Button ID="btnClearFilter" runat="server"
                                 CssClass="btn-clear-filter"
                                 OnClick="lbtnClearAll_Click"
-                                Text="Clear All" />
+                                Text="Clear All"  CausesValidation="false"/>
                         </div>
 
                     </div><!-- /.filter-sidebar -->
@@ -334,7 +337,7 @@
                                 CssClass="btn-view-details"
                                 style="width:auto;padding:11px 32px;border:none;cursor:pointer;margin-top:20px;display:inline-flex;"
                                 Text="Clear Filters"
-                                OnClick="lbtnClearAll_Click" />
+                                OnClick="lbtnClearAll_Click"  CausesValidation="false"/>
                         </div>
                     </asp:Panel>
 

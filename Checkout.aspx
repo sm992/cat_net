@@ -6,6 +6,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <div class="booking-page-wrap">
         <div class="container py-4">
@@ -17,7 +18,7 @@
                     <li class="breadcrumb-item active">Checkout</li>
                 </ol>
             </nav>
-
+                        
             <!-- Error -->
             <asp:Panel ID="pnlError" runat="server" Visible="false"
                 CssClass="alert alert-danger mb-3">
@@ -38,6 +39,7 @@
                                 <asp:TextBox ID="txtFullName" runat="server"
                                     CssClass="booking-input"
                                     placeholder="Enter your full name" />
+                <asp:RequiredFieldValidator ID="rfv_txtFullName" runat="server" ControlToValidate="txtFullName" ErrorMessage="Full name is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-md-6">
                                 <label class="booking-field-label">EMAIL ADDRESS</label>
@@ -45,18 +47,23 @@
                                     CssClass="booking-input"
                                     TextMode="Email"
                                     placeholder="Enter email address" />
+                <asp:RegularExpressionValidator ID="rev_txtEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.'\w]*)*@\w+([-.]\w)*\.\w+([-.]\w+)*$" ErrorMessage="Enter a valid email address" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-md-6">
                                 <label class="booking-field-label">PHONE NUMBER</label>
                                 <asp:TextBox ID="txtPhone" runat="server"
                                     CssClass="booking-input"
                                     placeholder="+91 98234 56789" />
+                <asp:RegularExpressionValidator ID="rev_txtPhone" runat="server" ControlToValidate="txtPhone" ValidationExpression="^[0-9+\-\s()]{7,15}$" ErrorMessage="Enter a valid phone number" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtPhone" runat="server" ControlToValidate="txtPhone" ErrorMessage="Phone number is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-md-6">
                                 <label class="booking-field-label">FULL ADDRESS</label>
                                 <asp:TextBox ID="txtAddress" runat="server"
                                     CssClass="booking-input"
                                     placeholder="Street, City, State" />
+                <asp:RequiredFieldValidator ID="rfv_txtAddress" runat="server" ControlToValidate="txtAddress" ErrorMessage="Address is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                         </div>
                     </div>

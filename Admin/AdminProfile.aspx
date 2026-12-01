@@ -8,6 +8,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="AdminContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <!-- Breadcrumb -->
     <nav class="settings-breadcrumb mb-4">
@@ -72,10 +73,13 @@
                     <div class="col-12">
                         <label class="admin-form-label">Full Name <span style="color:#EF4444;">*</span></label>
                         <asp:TextBox ID="txtFullName" runat="server" CssClass="admin-form-input" />
+                <asp:RequiredFieldValidator ID="rfv_txtFullName" runat="server" ControlToValidate="txtFullName" ErrorMessage="Name is required" CssClass="field-validation-error" Display="Dynamic" />
                     </div>
                     <div class="col-12">
                         <label class="admin-form-label">Email <span style="color:#EF4444;">*</span></label>
                         <asp:TextBox ID="txtEmail" runat="server" CssClass="admin-form-input" TextMode="Email" />
+                <asp:RegularExpressionValidator ID="rev_txtEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.'\w]*)*@\w+([-.]\w)*\.\w+([-.]\w+)*$" ErrorMessage="Enter a valid email" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required" CssClass="field-validation-error" Display="Dynamic" />
                     </div>
                     <div class="col-12">
                         <label class="admin-form-label">Phone <span style="color:#EF4444;">*</span></label>

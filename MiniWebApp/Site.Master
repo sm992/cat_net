@@ -1,0 +1,49 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="MiniWebApp.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Student Records</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="topbar">
+            <div class="brand">🎓 Student<strong>Records</strong></div>
+            <nav class="nav">
+                <asp:Menu ID="SiteMenu" runat="server" Orientation="Horizontal"
+                          StaticSubMenuIndent="10" Font-Size="15px">
+                    <StaticMenuItemStyle CssClass="nav-item" />
+                    <StaticSelectedStyle CssClass="nav-item nav-selected" />
+                    <Items>
+                        <asp:MenuItem Text="Home" NavigateUrl="~/Default.aspx" />
+                        <asp:MenuItem Text="Students" NavigateUrl="~/Students.aspx" />
+                        <asp:MenuItem Text="Add Student" NavigateUrl="~/StudentForm.aspx" />
+                        <asp:MenuItem Text="About" NavigateUrl="~/About.aspx" />
+                    </Items>
+                </asp:Menu>
+            </nav>
+            <div class="top-right">
+                <asp:Label ID="lblUser" runat="server" CssClass="top-user" Text="Guest" />
+                &nbsp;|&nbsp; Theme:
+                <asp:DropDownList ID="ddlTheme" runat="server" AutoPostBack="true"
+                                  OnSelectedIndexChanged="ddlTheme_SelectedIndexChanged" CssClass="theme-ddl">
+                    <asp:ListItem Text="Light" Value="Blue" />
+                    <asp:ListItem Text="Dark" Value="Dark" />
+                </asp:DropDownList>
+            </div>
+        </div>
+
+        <div class="page">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <div class="footer">
+            © <asp:Literal ID="litYear" runat="server" /> Student Records Mini Web Application | ASP.NET Web Forms
+        </div>
+    </form>
+</body>
+</html>

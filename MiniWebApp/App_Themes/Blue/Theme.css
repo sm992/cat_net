@@ -1,0 +1,19 @@
+/* Blue (Light) theme */
+body {
+    background: #f4f6fb;
+    color: #1f2937;
+}
+
+.topbar {
+    background: #111a2e;
+}
+
+.form-card {
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+}
+
+.card {
+    background: #ffffff;
+    border-top: 4px solid #2563eb;
+}

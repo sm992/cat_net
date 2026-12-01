@@ -1,0 +1,38 @@
+/* =====================================================================
+   DARK THEME  (App_Themes/Dark/Theme.css)
+   IndianCar "dark" look - deep navy everywhere with brighter orange/blue.
+   Applied automatically to every page that uses the "Dark" theme.
+   ===================================================================== */
+
+body {
+    --page-bg:         #0B1329;
+    --navy:            #060B1C;
+    --navy-2:          #131C33;
+    --navy-3:          #0A1226;
+    --panel-bg:        #131C33;
+    --content-bg:      #131C33;
+    --header-bg:       #060B1C;
+    --footer-bg:       #060B1C;
+
+    --accent:          #FF8A3D;
+    --accent-2:        #FFB067;
+    --accent-blue:     #4E9BFF;
+    --accent-blue-2:   #1565C0;
+
+    --brand-color:     #FFFFFF;
+    --brand-accent:    #FF8A3D;
+    --link-color:      #7FB3FF;
+    --link-active:     #FF8A3D;
+    --nav-text:        rgba(255,255,255,.82);
+
+    --text-color:      #E6EDF7;
+    --heading-color:   #FFFFFF;
+    --muted-color:     #94A3B8;
+
+    --fieldset-border: #26324F;
+    --fieldset-bg:     #0E1730;
+    --fieldset-legend: #FFFFFF;
+
+    --card-shadow:     0 10px 30px rgba(0,0,0,.35);
+    --card-shadow-lg:  0 16px 40px rgba(0,0,0,.5);
+}

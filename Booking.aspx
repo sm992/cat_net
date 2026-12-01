@@ -6,6 +6,7 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+        <asp:ValidationSummary ID="vsPage" runat="server" CssClass="validation-summary-errors" HeaderText="Please fix:" DisplayMode="BulletList" ShowSummary="true" />
 
     <div class="booking-page-wrap">
         <div class="container py-4">
@@ -45,12 +46,17 @@
                                 <asp:TextBox ID="txtPickupDate" runat="server"
                                     CssClass="booking-input"
                                     TextMode="Date" />
+                <asp:RegularExpressionValidator ID="rev_txtPickupDate" runat="server" ControlToValidate="txtPickupDate" ValidationExpression="^\d{4}-\d{2}-\d{2}$" ErrorMessage="Enter date as YYYY-MM-DD" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtPickupDate" runat="server" ControlToValidate="txtPickupDate" ErrorMessage="Pickup date is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                             <div class="col-6">
                                 <label class="booking-field-label">DROP-OFF DATE</label>
                                 <asp:TextBox ID="txtDropDate" runat="server"
                                     CssClass="booking-input"
                                     TextMode="Date" />
+                <asp:CompareValidator ID="cmv_txtDropDate" runat="server" ControlToValidate="txtDropDate" ControlToCompare="txtPickupDate" Operator="GreaterThanEqual" Type="Date" ErrorMessage="Drop date must be after pickup date" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RegularExpressionValidator ID="rev_txtDropDate" runat="server" ControlToValidate="txtDropDate" ValidationExpression="^\d{4}-\d{2}-\d{2}$" ErrorMessage="Enter date as YYYY-MM-DD" CssClass="field-validation-error" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfv_txtDropDate" runat="server" ControlToValidate="txtDropDate" ErrorMessage="Drop date is required" CssClass="field-validation-error" Display="Dynamic" />
                             </div>
                         </div>
 
